@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive 3D Solar System built with Three.js." />
+  <title>3D Solar System Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="scene" aria-label="Interactive 3D solar system"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Solar System Explorer home">
+        <span class="brand-mark">✦</span>
+        <span><strong>ORBITAL</strong><small>SOLAR SYSTEM EXPLORER</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="live-dot"></span><span class="live-label">LIVE SIMULATION</span>
+        <button class="icon-button" id="resetView" title="Reset camera" aria-label="Reset camera">↺</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A JOURNEY THROUGH SPACE</p>
+      <h1>Our Solar<br><em>System.</em></h1>
+      <p class="intro-copy">Explore the planets, follow their orbits, and discover the wonders of our cosmic neighbourhood.</p>
+      <div class="hint"><span>✥</span> DRAG TO ORBIT <i></i> SCROLL TO ZOOM</div>
+    </section>
+
+    <aside class="planet-panel glass">
+      <div class="panel-top">
+        <span class="eyebrow">PLANET PROFILE</span>
+        <button class="close-panel" id="closePanel" aria-label="Close details">×</button>
+      </div>
+      <div class="planet-symbol" id="planetSymbol">☉</div>
+      <h2 id="planetName">The Sun</h2>
+      <p class="planet-type" id="planetType">G2V · YELLOW DWARF STAR</p>
+      <p class="planet-description" id="planetDescription">The star at the centre of our Solar System. Its gravity holds the system together and its energy makes life on Earth possible.</p>
+      <div class="stats">
+        <div><span>DIAMETER</span><strong id="planetDiameter">1,392,700 km</strong></div>
+        <div><span>DAY LENGTH</span><strong id="planetDay">~25 Earth days</strong></div>
+        <div><span>YEAR LENGTH</span><strong id="planetYear">N/A</strong></div>
+        <div><span>MOONS</span><strong id="planetMoons">—</strong></div>
+      </div>
+      <button class="focus-button" id="focusPlanet">FOCUS ON OBJECT <span>↗</span></button>
+    </aside>
+
+    <nav class="planet-nav glass" aria-label="Select a planet">
+      <span class="nav-title">EXPLORE</span>
+      <div id="planetButtons" class="planet-buttons"></div>
+    </nav>
+
+    <section class="control-panel glass">
+      <div class="control-heading"><span class="eyebrow">SIMULATION CONTROLS</span><span id="speedLabel">1.0× SPEED</span></div>
+      <div class="control-row">
+        <button id="playPause" class="play-button" aria-label="Pause simulation">Ⅱ</button>
+        <div class="speed-control"><label for="speed">ORBIT SPEED</label><input id="speed" type="range" min="0" max="5" value="1" step="0.1"></div>
+      </div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="orbitToggle" checked><span class="switch"></span> Orbit paths</label>
+        <label><input type="checkbox" id="labelToggle" checked><span class="switch"></span> Labels</label>
+      </div>
+      <div class="sim-time">SIMULATED TIME <strong id="simTime">Day 001</strong></div>
+    </section>
+
+    <footer class="footer"><span>AN INTERACTIVE MODEL OF OUR COSMIC NEIGHBOURHOOD</span><span>BUILT WITH THREE.JS · WEBGL</span></footer>
+    <div class="loading" id="loading"><div class="loader"></div><span>PREPARING THE UNIVERSE…</span></div>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
