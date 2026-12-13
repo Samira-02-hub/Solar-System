@@ -631,6 +631,6 @@ int main(int argc, char** argv) {
     glutMotionFunc(motion);
     glutMouseWheelFunc(wheel);
     glutTimerFunc(16, update, 0);
-    glutMainLoop();
+    glutMainLoop(); 
     return 0;
 }
