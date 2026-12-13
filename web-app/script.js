@@ -136,6 +136,15 @@ const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
 let selected=sun, paused=false, speed=1, elapsed=0, followTarget=null, dragging=false, pointerDown={x:0,y:0};
 const panel=document.querySelector(".planet-panel");
 const $=id=>document.getElementById(id);
+async function getDataFromC(inputValue) {
+  const response = await fetch("/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ input: inputValue })
+  });
+  const data = await response.json();
+  console.log("Output from C:", data.output);
+}
 
 function showInfo(obj){
   selected=obj;
