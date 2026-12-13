@@ -9,7 +9,12 @@
 //
 // Link order in Code::Blocks: freeglut, opengl32, glu32, winmm, gdi32
 
-#include <GL/freeglut.h>
+#ifdef __EMSCRIPTEN__
+  #include <GL/glut.h>
+#else
+  #include <GL/freeglut.h>
+#endif
+
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
