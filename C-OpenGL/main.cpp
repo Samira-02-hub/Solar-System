@@ -349,7 +349,10 @@ void endOverlay() {
 
 void drawText(float x, float y, const char* s, void* font = GLUT_BITMAP_HELVETICA_12) {
     glRasterPos2f(x, y);
-    glutBitmapString(font, (const unsigned char*)s);
+  for (const char* c = s; *c != '\0'; c++) {
+    glutBitmapCharacter(font, *c);
+}
+
 }
 
 void drawLabels() {
@@ -634,7 +637,10 @@ int main(int argc, char** argv) {
     glutSpecialFunc(special);
     glutMouseFunc(mouse);
     glutMotionFunc(motion);
-    glutMouseWheelFunc(wheel);
+   #ifndef __EMSCRIPTEN__
+  glutMouseWheelFunc(wheel);
+#endif
+
     glutTimerFunc(16, update, 0);
     glutMainLoop(); 
     return 0;
