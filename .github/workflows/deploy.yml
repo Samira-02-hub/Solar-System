@@ -1,0 +1,34 @@
+name: Build OpenGL Solar System
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+
+      - name: Compile OpenGL to WebAssembly
+        run: |
+          mkdir public
+          em++ C-OpenGL/main.cpp -s LEGACY_GL_EMULATION=1 -lglut -lGL -o public/index.html
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
